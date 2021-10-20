@@ -32,6 +32,10 @@ When applying all these mappings your Style tab should look similar to this one:
 
 To create edge styles click on the Edge tab at the bottom of the Style page. Similarly to the Node Styles you can change edge properties. One potential useful feature would be to map the PPI MI-Score to the edge width with a continous or discrete mapping.
 
+After applying the column mappings we end up with a network that looks like this:
+
+[[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/cytoscape_network.png|alt=cytoscape_network]]
+
 ### For networks from multiple group comparisons
 
 The attributes in the gml output from a multi-group comparison are different in comparison with the single group comparison.
