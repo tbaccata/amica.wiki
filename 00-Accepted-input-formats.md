@@ -16,7 +16,7 @@
 |  Log2 fold change prefix | logFC_ | e.g `logFC_group1__vs__group2` | yes |
 |  avg. expression prefix | AveExpr_ | e.g `AveExp_group1__vs__group2` | no |
 |  comparison infix | `__vs__` | see below | yes |
-|  Quantified column | quantified | see below | yes |
+|  Quantified column | quantified | see below | no |
 |  Potential contaminant column | Potential.contaminant | MQs Potential.contaminants column | no |
 
 
@@ -31,15 +31,15 @@ imputed and normalized values
 * Quantified column: All proteins passing filter by valid values, spectraCount and 
 razorUniqueCount thresholds that have been quantified are set to "+" in 
 this column. Otherwise no value ("") is written in the
-column.
-comparisonInfix: The infix is important to retrieve the group ids 
+column. If no `quantified` column is provided complete cases (i.e., have no missing values) of all `ImputedIntensity` and all columns containing the group comparison infix `__vs__` are set to be quantified.
+* comparisonInfix: The infix is important to retrieve the group ids 
 from a group comparison (e.g for downstream visualizations like heatmaps). 
 The groups before and after the ``__vs__`` infix need to match with groups 
 defined in the uploaded experimental design.
-razorUniqueCount is a column, razorUniquePrefix is the prefix to the 
+* razorUniqueCount is a column, razorUniquePrefix is the prefix to the 
 count per sample, but they may very well have the same value 
 (just like in MaxQuant’s proteinGroups.txt)
-Proteins inferred from reverse hits and peptides ”only identified by 
+* Proteins inferred from reverse hits and peptides ”only identified by 
 site modifications” are not to be written into amica’s output. 
 Additional columns can be added in the future but are at the
 moment not considered when uploaded.
@@ -144,7 +144,7 @@ Columns containing the results from the differential expression analysis (`pval_
 
 `logfc_trtmt/ctrl` to `logFC_trtmt__vs__ctrl`.
 
-Furthermore, amica requires a column named `quantified` that contains for each entry a `+` if it has been quantified, else it needs to be left empty. For example, we could set all a `+` in the `quantified` column for all entries that do not contain `NAs` in the `ImputedIntensity` and `logFC_` - columns. 
+Furthermore, you could specify a `quantified` column that contains for each entry a `+` if it has been quantified, else it needs to be left empty. If none is provided, amica automatically creates one and sets a `+` in the `quantified` column for all entries that do not contain `NAs` in the `ImputedIntensity` and `__vs__` - infix columns. 
 
 The data looks now like this:
 
