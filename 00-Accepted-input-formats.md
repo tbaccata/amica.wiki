@@ -57,6 +57,14 @@ The following example demonstrates how to do this:
 |  ... | ...  |  ...  |  ...  | ... | ... | ... | ... | ... |
 |  Prot_m | Gene_m  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 |
 
+The `ProtID` column needs to be renamed into `Majority.protein.IDs`, 
+
+the `Gene` column into `Gene.names` 
+
+and all  `log2Intensity_` prefix' need to be replaced by `ImputedIntensity_` (e.g `ImputedIntensity_sample_1, ImputedIntensity_sample_2, ..., ImputedIntensity_sample_n`). 
+
+The columns which contain the results from the differential expression analysis  (`pval_trtmt/ctrl, padj_trtmt/ctrl, logfc_trtmt/ctrl`) need 
+
 
 #### MaxQuant
 #### FragPipe
