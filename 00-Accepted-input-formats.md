@@ -155,7 +155,7 @@ The data looks now like this:
 |  ... | ...  |  ...  |  ...  | ... | ... | ... | ... | ... | ...| 
 |  id_m | Gene_m  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 | + |
 
-Save this file as a tab-separated txt/tsv file.
+Save this file as a tab-separated txt / tsv file (you can choose a file name of your choice, the output format of amica is by default `amica_protein_groups.txt`).
 
 
 Finally, we need to create a tab-separated experimental design that assigns the samples to their appropriate group. Here it is important to link the samples to the p-values ​​and the fold-change columns of the group comparison infixes (e.g `logFC_trtmt__vs__ctrl` corresponds to the group comparison `trtmt` vs `ctrl`). All groups from the group comparison infixes need to be defined in the experimental design. If you have multiple `Intensity` - prefixes in your amica file, it is important that all of them have the same number of samples. The sample names in the samples column of the design need to match the column names of the input file in the order of the input file.
@@ -169,6 +169,6 @@ Finally, we need to create a tab-separated experimental design that assigns the 
 | ctrl  | sample_5  |
 | ctrl  | sample_6  |
 
-Save this file as a tab-separated txt/tsv file. You can now analyze and visualize your data in amica.
+Save this file as a tab-separated txt/tsv file (you can choose a file name of your choice). Now you can upload both files and analyze and visualize your data in amica.
 
 
