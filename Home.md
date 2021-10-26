@@ -4,5 +4,5 @@ More information and links about
 - [Accepted input formats](wiki/00-Accepted-input-formats)
 - [Input tab](wiki/01---Input-tab)
 - [Differential Abundance tab](wiki/02-Differential-Abundance)
-- [Cytoscape](wiki/03-Visualize-amica-networks-in-Cytoscape)
+- [Visualization with Cytoscape](wiki/03-Visualize-amica-networks-in-Cytoscape)
 
