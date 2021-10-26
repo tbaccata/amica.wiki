@@ -23,7 +23,7 @@
 * IntensityPrefix, ImputedIntensityPrefix and abundancePrefix columns 
 are log2 transformed, all 0s need to be converted to NANs. 
 No INF values allowed. amica searches for all Intensity prefixes in 
-the column names, if you want to provide more than the dafalt intensities.
+the column names, if you want to provide more than the dafault intensities.
 However, all intensity prefixes must have the same number of samples in 
 order to get processed.
 * ImputedIntensityPrefix should only contain filtered, 
