@@ -6,15 +6,7 @@ amica data sets - tabs open in the main tab bar.
 
 If you want to (re-)inspect previously analyzed amica output you can just upload 
 the amica_protein_groups.tsv file together with the experimental design and
-after pressing the 'Upload' button you can 
-
-One property that can be changed in the 'Input' tab are the colors for 
-all upcoming plots. Press on 'Choose colors' to toggle the color selection 
-that is separated into different categories, depending on which plots 
-are outputted. The selected colors propagate to all subsequent visualizations 
-(e.g groups from the exp. design will always have the same color in a plot legend.)
-
-[[https://github.com/tbaccata/amica/blob/master/amica/www/input_tutorial/colorsOrderInput.png|alt=colorinput]]
+after pressing the 'Upload' button you can also inspect the aforementioned tabs.
 
 ## Analyzing a data set
 Automatically recognized input files are MaxQuant's 'proteinGroups.txt' file and 
@@ -34,6 +26,24 @@ a new field becomes accessible which allows for changing analysis parameters:
 ### Accepted formats
 
 #### amica format
+
+| Variable name | Column name or prefix | Description | Mandatory |
+| ------------- | ------------- | ------------- | ------------- |
+|  Protein ID | Majority.protein.IDs  |  unique identifier  |  yes  |
+|  Gene name | Gene.names  |   |  yes  |
+|  LFQ intensity prefix | LFQIntensity_  |  MaxQuants (MQs) 'LFQ intensity' columns  |  no  |
+|  Imputed intensity prefix | ImputedIntensity_  |  Imputed (and potentially re-normalized) intensities  |  yes  |
+|  razor unique count | razorUniqueCount  |  MQs 'razor+unique count' column  |  no  |
+|  razor unique prefix | razorUniqueCount  |  MQs 'razor+unique count' column per sample  |  no  |
+|  p-value prefix | P.Value_ | e.g `P.Value_group1__vs__group2` | no |
+|  adj. p-value prefix | adj.P.Val_ | e.g `adj.P.Val_group1__vs__group2` | no |
+|  Log2 fold change prefix | logFC_ | e.g `logFC_group1__vs__group2` | yes |
+|  avg. expression prefix | AveExpr_ | e.g `AveExp_group1__vs__group2` | no |
+|  comparison infix | `__vs__` | see below | yes |
+|  Quantified column | quantified | see below | yes |
+|  Potential contaminant column | Potential.contaminant | MQs Potential.contaminants column | no |
+
+
 * IntensityPrefix, ImputedIntensityPrefix and abundancePrefix columns 
 are log2 transformed, all 0s need to be converted to NANs. 
 No INF values allowed. amica searches for all Intensity prefixes in 
@@ -42,13 +52,13 @@ However, all intensity prefixes must have the same number of samples in
 order to get processed.
 * ImputedIntensityPrefix should only contain filtered, 
 imputed and normalized values
-* quantCol: All proteins passing spectraCount and 
+* Quantified column: All proteins passing filter by valid values, spectraCount and 
 razorUniqueCount thresholds that have been quantified are set to "+" in 
 this column. Otherwise no value ("") is written in the
 column
 comparisonInfix: The infix is important to retrieve the group ids 
 from a group comparison (e.g for downstream visualizations like heatmaps). 
-The groups before and after the ``"__vs__"`` infix should match with groups 
+The groups before and after the ``__vs__`` infix need to match with groups 
 defined in the uploaded experimental design.
 razorUniqueCount is a column, razorUniquePrefix is the prefix to the 
 count per sample, but they may very well have the same value 
@@ -129,3 +139,14 @@ Variable  |  Pattern  |
 |  abundancePrefix  |  iBAQ  |  
 |  intensityPrefix  |  LFQIntensity_  |  
 |  contaminantCol  |  Potential.contaminant  |
+
+
+## Change colors and factors
+
+One property that can be changed in the 'Input' tab are the colors for 
+all upcoming plots. Press on 'Choose colors' to toggle the color selection 
+that is separated into different categories, depending on which plots 
+are outputted. The selected colors propagate to all subsequent visualizations 
+(e.g groups from the exp. design will always have the same color in a plot legend.)
+
+[[https://github.com/tbaccata/amica/blob/master/amica/www/input_tutorial/colorsOrderInput.png|alt=colorinput]]
