@@ -2,7 +2,7 @@ The **amica** wiki acts as a user manual for the amica Shiny app.
 
 More information and links about
 - [Accepted input formats](wiki/00-Accepted-input-formats)
-- [Input](wiki/01-Input)
+- [Input](wiki/01--Input)
 - [Differential Abundance](wiki/02-Differential-Abundance)
 - [Cytoscape](wiki/03-Visualize-amica-networks-in-Cytoscape)
 
