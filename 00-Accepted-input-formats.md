@@ -44,6 +44,20 @@ site modifications” are not to be written into amica’s output.
 Additional columns can be added in the future but are at the
 moment not considered when uploaded.
 
+#### How to convert a tab-separated file into amica format
+
+If you want to upload data into amica that has already been analyzed in a different tool or context (e.g data from RNA-Seq) you need to change the column names of your file into amica's column name.
+
+The following example demonstrates how to do this:
+
+|  ProtID | Gene  |  logIntensity_sample_1  | logIntensity_sample_2 |  ...  | logIntensity_sample_n | pval_trtmt/ctrl | padj_trtmt/ctrl | logfc_trtmt/ctrl |
+|  ------------- | -------------  | ------------- | -------------  |  -------------  | ------------- | ------------- | ------------- | ------------- |
+|  Prot_1 | Gene_1  |  30  | 30.5 |  ...  | 28.2 | 0.00012 | 0.002 | 1.7 |
+|  Prot_2 | Gene_2  |  28.6  | 28.5 |  ...  | 26.9 | 0.0002 | 0.003 | 1.68 |
+|  ... | ...  |  ...  |  ...  | ... | ... | ... | ... | ... |
+|  Prot_m | Gene_m  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 |
+
+
 #### MaxQuant
 #### FragPipe
 #### Design
