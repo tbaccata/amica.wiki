@@ -156,7 +156,7 @@ The data looks now like this:
 |  id_m | Gene_m  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 | + |
 
 
-Finally, we have to create a tab-delimited experimental design. Here it is important to link the samples to the p-values and fold change columns of the group comparisons infixes (e.g `logFC_trtmt__vs__ctrl` corresponds to the group comparison `trtmt` vs `ctrl`).
+Finally, we have to create a tab-delimited experimental design. Here it is important to link the samples to the p-values and fold change columns of the group comparisons infixes (e.g `logFC_trtmt__vs__ctrl` corresponds to the group comparison `trtmt` vs `ctrl`). If you have multiple `Intensity` - prefixes in your amica file, it is important that all of them have the same number of samples. The sample names in the samples column of the design need to match the column names of the input file in the order of the input file.
 
 | groups  | samples |
 | ------------- | ------------- |
