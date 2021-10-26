@@ -1,7 +1,7 @@
 
-### Accepted formats
+## Accepted formats
 
-#### amica format
+### amica format
 
 | Variable name | Column name or prefix | Description | Mandatory |
 | ------------- | ------------- | ------------- | ------------- |
@@ -44,7 +44,80 @@ site modifications” are not to be written into amica’s output.
 Additional columns can be added in the future but are at the
 moment not considered when uploaded.
 
-#### How to convert a tab-separated file into amica format
+### MaxQuant
+### FragPipe
+### Design
+
+The design file has two columns: **samples** and **groups**. The sample names in the samples column need to match 
+the column names of the input file in the order of the input file.
+
+| groups  | samples |
+| ------------- | ------------- |
+| group1  | group1_sample_1  |
+| group1  | group1_sample_2  |
+| group1  | group1_sample_3  |
+| group2  | group2_sample_1  |
+| group2  | group2_sample_2  |
+| group2  | group2_sample_3  |
+| group3  | group3_sample_1  |
+| group3  | group3_sample_2  |
+| group3  | group3_sample_3  |
+
+#### Contrast matrix
+The contrast matrix tells amica which group comparisons to perform. The column names of
+this file can be freely chosen, but column names must be provided. For each row in this file the
+comparison group1-group2 is performed. If one wants to change the sign of the fold changes the
+position of the groups needs to be switched in the file (e.g group2-group1 instead of group1-group2
+
+
+| group1  | group2 |
+| ------------- | ------------- |
+| group1  | group2  |
+| group1  | group3  |
+| group2  | group3  |
+
+### Custom tab-delimited input
+
+### Specification file
+
+The specification file needs to be uploaded if a custom tab-delimited file is analyzed. The file has two columns, Variable and Pattern, these are used to change the prefixes (or post-fixes) to identify the relevant columns in your data.
+
+Following columns can be parsed:
+
+Variable  |  Pattern  |  Mandatory  |
+| ------------- | ------------- | ------------- |
+|  proteinId  |  ...  |  yes  |
+|  geneName  |  ...  |  yes  |
+|  intensityPrefix  |  ...  |  yes  |
+|  abundancePrefix  |  ...  |  no  |
+|  razorUniqueCount  |  ...  |  no  |
+|  razorUniquePrefix  |  ...  |  no  |
+|  spectraCount  |  ...  |  no  |
+|  contaminantCol  |  ...  |  no  |
+
+The proteinId column must only contain unique entries.
+If razorUnique count is missing some functionality will be lost (DEqMS).
+It is important that the provided intensities are not log2-transformed.
+An example format is provided in the examples.zip file
+The specification file needs to be uploaded if a custom tab-delimited file is analyzed.
+The file has two columns, Variable and Pattern, these are used to change the prefixes (or post-
+fixes) to identify the relevant columns in your data.
+
+An example `specification file` is provided here (the corresponding custom file can be downloaded in amica Input tab or from the file examples.zip):
+
+Variable  |  Pattern  |  
+| ------------- | ------------- |
+|  proteinId  |  Majority.protein.IDs  |  
+|  geneName  |  Gene.names  |  
+|  spectraCount  |  spectraCount  |  
+|  razorUniqueCount  |  razorUniqueCount  |  
+|  razorUniqueCountPrefix  |  razorUniqueCount_  |  
+|  abundancePrefix  |  iBAQ  |  
+|  intensityPrefix  |  LFQIntensity_  |  
+|  contaminantCol  |  Potential.contaminant  |
+
+
+## How to convert a tab-separated file into amica format
 
 If you want to upload data into amica that has already been analyzed in a different tool or context (e.g data from RNA-Seq) you need to change the column names of your file into amica's column name.
 
@@ -94,75 +167,3 @@ Finally, we have to create a tab-delimited experimental design. Here it is impor
 | ctrl  | sample_5  |
 | ctrl  | sample_6  |
 
-
-#### MaxQuant
-#### FragPipe
-#### Design
-
-The design file has two columns: **samples** and **groups**. The sample names in the samples column need to match 
-the column names of the input file in the order of the input file.
-
-| groups  | samples |
-| ------------- | ------------- |
-| group1  | group1_sample_1  |
-| group1  | group1_sample_2  |
-| group1  | group1_sample_3  |
-| group2  | group2_sample_1  |
-| group2  | group2_sample_2  |
-| group2  | group2_sample_3  |
-| group3  | group3_sample_1  |
-| group3  | group3_sample_2  |
-| group3  | group3_sample_3  |
-
-#### Contrast matrix
-The contrast matrix tells amica which group comparisons to perform. The column names of
-this file can be freely chosen, but column names must be provided. For each row in this file the
-comparison group1-group2 is performed. If one wants to change the sign of the fold changes the
-position of the groups needs to be switched in the file (e.g group2-group1 instead of group1-group2
-
-
-| group1  | group2 |
-| ------------- | ------------- |
-| group1  | group2  |
-| group1  | group3  |
-| group2  | group3  |
-
-#### Custom tab-delimited input
-
-#### Specification file
-
-The specification file needs to be uploaded if a custom tab-delimited file is analyzed. The file has two columns, Variable and Pattern, these are used to change the prefixes (or post-fixes) to identify the relevant columns in your data.
-
-Following columns can be parsed:
-
-Variable  |  Pattern  |  Mandatory  |
-| ------------- | ------------- | ------------- |
-|  proteinId  |  ...  |  yes  |
-|  geneName  |  ...  |  yes  |
-|  intensityPrefix  |  ...  |  yes  |
-|  abundancePrefix  |  ...  |  no  |
-|  razorUniqueCount  |  ...  |  no  |
-|  razorUniquePrefix  |  ...  |  no  |
-|  spectraCount  |  ...  |  no  |
-|  contaminantCol  |  ...  |  no  |
-
-The proteinId column must only contain unique entries.
-If razorUnique count is missing some functionality will be lost (DEqMS).
-It is important that the provided intensities are not log2-transformed.
-An example format is provided in the examples.zip file
-The specification file needs to be uploaded if a custom tab-delimited file is analyzed.
-The file has two columns, Variable and Pattern, these are used to change the prefixes (or post-
-fixes) to identify the relevant columns in your data.
-
-An example `specification file` is provided here (the corresponding custom file can be downloaded in amica Input tab or from the file examples.zip):
-
-Variable  |  Pattern  |  
-| ------------- | ------------- |
-|  proteinId  |  Majority.protein.IDs  |  
-|  geneName  |  Gene.names  |  
-|  spectraCount  |  spectraCount  |  
-|  razorUniqueCount  |  razorUniqueCount  |  
-|  razorUniqueCountPrefix  |  razorUniqueCount_  |  
-|  abundancePrefix  |  iBAQ  |  
-|  intensityPrefix  |  LFQIntensity_  |  
-|  contaminantCol  |  Potential.contaminant  |
