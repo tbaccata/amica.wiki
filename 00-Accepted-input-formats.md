@@ -128,7 +128,7 @@ The following example demonstrates how to do this:
 |  id_1 | Gene_1  |  30  | 30.5 |  ...  | 28.2 | 0.00012 | 0.002 | 1.7 |
 |  id_2 | Gene_2  |  28.6  | 28.5 |  ...  | 26.9 | 0.0002 | 0.003 | 1.68 |
 |  ... | ...  |  ...  |  ...  | ... | ... | ... | ... | ... |
-|  id_m | Gene_m  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 |
+|  id_p | Gene_p  |  20  | 20.3 |  ...  | 18 | 0.99| 0.99 | -0.02 |
 
 The `uniqueID` column needs to be renamed into `Majority.protein.IDs`, 
 
