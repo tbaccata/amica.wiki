@@ -33,7 +33,7 @@ cells treated with AG-205. In this example, we are interested in whether some pr
 PGRMC1 are sensitive to AG-205. 
 
 When we select the ”Analyze multiple comparisons” tab pill we can select the two comparisons
-of the bait versus the negative controls (PGRMC1__vs__MIAPACA, and PGRMC1_AG205__vs__MIAPACA_AG205):
+of the bait versus the negative controls (`PGRMC1__vs__MIAPACA` and `PGRMC1_AG205__vs__MIAPACA_AG205`):
 
 [[https://github.com/tbaccata/amica/blob/master/amica/www/da_tutorial/multi_comp.png|alt=filterdt]]
 
