@@ -3,9 +3,13 @@
 
 ## Use case 1: Single group comparison</h3>
 
-These small examples have been produced with the provided example data set. 
-As the example data contains AP-MS data we set the selection parameter to 
-"enriched" to retrieve differentially abundant proteins against the control.
+These small examples have been produced with the provided example data set, an interaction
+proteomics study focusing on PGRMC1, a protein from the MAPR family with a range of cellular
+functions. In this study, MIA PaCa-2 cells were stably transfected with a PGRMC1-HA plasmid
+and Co-IPs of PGRMC1 interacting proteins were isolated from cells expressing PGRMC1-HA, as well as from non-transfected parental MIA PaCa-2 cells as a negative control, with or without
+AG-205 treatment (a PGRMC1-specific inhibitor). As the example data contains AP-MS
+data, we set the selection parameter to ”enriched” to retrieve differentially abundant
+proteins compared against the control.
 
 [[https://github.com/tbaccata/amica/blob/master/amica/www/da_tutorial/global_param.png|alt=filterdt]]
 
@@ -24,9 +28,12 @@ icon. Plot parameters can be changed when pressing the "wrench" icon and
 can be saved upon hovering over the plot and clicking on the "camera" icon.
 
 ## Use case 2: Multiple group comparisons</h3>
- When we select the "Analyze multiple comparisons" tab pill we can compare 
-how the prey proteins change with and without the small molecule inhibitor 
-AG-205, just select the two comparisons of the bait versus the controls:  
+The example data contains Co-IPs of PGRMC1 in untreated MIA PaCa-2 cells and MIA PaCa-2
+cells treated with AG-205. In this example, we are interested in whether some prey proteins of
+PGRMC1 are sensitive to AG-205. 
+
+When we select the ”Analyze multiple comparisons” tab pill we can select the two comparisons
+of the bait versus the negative controls (PGRMC1__vs__MIAPACA, and PGRMC1_AG205__vs__MIAPACA_AG205):
 
 [[https://github.com/tbaccata/amica/blob/master/amica/www/da_tutorial/multi_comp.png|alt=filterdt]]
 
