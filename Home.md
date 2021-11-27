@@ -1,5 +1,7 @@
 The **amica** wiki acts as a user manual for the amica Shiny app.
 
+A detailed user manual can be found [here](https://github.com/tbaccata/amica/blob/master/amica/www/amica_manual.pdf).
+
 More information and links about
 - [Accepted input formats](wiki/00-Accepted-input-formats)
   * [amica format specification](wiki/00-Accepted-input-formats#amica-format)
