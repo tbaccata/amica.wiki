@@ -37,20 +37,48 @@ After applying the column mappings for the group comparison `PGRMC1__vs__MIAPACA
 [[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/cytoscape_network.png|alt=cytoscape_network]]
 
 ### For networks from multiple group comparisons
-
+This example was produced with the example dataset, using the ”Analyze multiple comparisons”
+feature for the comparisons `PGRMC1__vs__MIAPACA` and `PGRMC1_AG205__vs__MIAPACA_AG205` (we
+consider enriched proteins, with log2FC ≥ 1.5 and adj.p-value ≤ 0.05 in at least one of the group
+comparisons)
 The attributes in the gml output from a multi-group comparison are different in comparison with the single group comparison.
 In this network we have two types of edges:
 1. Edges connecting the group comparison with significant proteins
 2. Edges from IntAct connecting proteins with proteins
-To distiguish between these types we could set a discrete mapping for the edge color property in the Edge Style page.
 
-If we want to integrate quantitative information we have to include download amicas data table in the upper part of the differential abundance tab. 
+To distinguish between these types we could set a discrete mapping for the edge color (Stroke
+Color (unselected)) property in the Edge Style page (Fig. 6.11b). We can show the different
+interaction scores of the PPIs by creating a continuous or discrete mapping for the value column:
+
+[[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/multi_edgestyle.png|alt=cytoscape_multi_edgestyle]]
+
+If we want to integrate quantitative information we have to include download amica's data table in the upper part of the differential abundance tab. 
 ```
 File > Import > Table from File
 ```
-Select the correct parameters for the target table (choose the column with the name `key` as `key`) and network collection and fold changes and p-values should now be available in your Node table.
+Select the correct parameters for the target table (choose the column with the name `key` as `key`) and network collection and fold changes and p-values should now be available in your Node table:
 
-From there you can follow these useful tutorials to visualize the data to you liking:
+[[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/importcyto.png|alt=cytoscape_import]]
+
+From here on we can select mappings for the node style. Networks from multiple group
+comparisons contain two type of nodes in the group attribute of the gml file:
+1. Bait: a group comparison (in this case `PGRMC1__vs__MIAPACA` and
+`PGRMC1_AG205__vs__MIAPACA_AG205`).
+2. Prey: significant proteins of a group comparison.
+
+We can select a discrete mapping of the group column for the fill color, a passthrough mapping
+of the name column for the label, a discrete mapping of the group column for the shape and a
+continous mapping of the logFC PGRMC1 vs MIAPACA column for the size:
+
+[[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/multi_nodestyle.png|alt=cytoscape_multi_nodestyle]]
+
+After applying all these mappings we can export the network visualization, which should look
+similar like the one shown here (the legend was created in inkscape):
+
+[[https://github.com/tbaccata/amica/blob/master/amica/www/wiki/cyto_multi_network.png|alt=cytoscape_multi_network]]
+
+
+From there, you can follow these useful tutorials to visualize the data the way you want:
 
 https://cytoscape.org/cytoscape-tutorials/protocols/basic-data-visualization
 
