@@ -45,7 +45,64 @@ Additional columns can be added in the future but are at the
 moment not considered when uploaded.
 
 ### MaxQuant
+
+For MaxQuant label-free quantification (LFQ) output following columns are parsed:
+
+| Variable name  | Column name/Prefix | Comment |
+| ------------- | ------------- | ------------- |
+| proteinId  | `Majority protein IDs`  | |
+| geneName | `Gene names` | |
+| intensityPrefix | `LFQ Intensity <sample>` | |
+| Imputed Int. prefix | | get's calculated |
+| abundancePrefix | `iBAQ <sample>` | |
+| razorUniqueCount | `Razor + unique peptides` | specific column of summarized razor+unique count |
+| razorUniquePrefix |  `Razor + unique peptides <sample>` | corresponds to razor+unique count of a sample |
+| spectraCount | `MS/MS count` | |
+| contaminantCol | `Potential contaminant` | |
+
+amica automatically filters out reverse hits and proteins only identified by site.
+ 
 ### FragPipe
+
+
+
+For FragPipe/Philosopher LFQ output following columns are parsed:
+
+| Variable name  | Column name/Prefix or Suffix | Comment |
+| ------------- | ------------- | ------------- |
+| Default parameters | |
+|  |  |  |
+| proteinId  | `Protein ID`  | |
+| geneName | `Gene Names` | |
+| intensityPrefix | `<sample> Razor Intensity` | |
+| Imputed Int. prefix | | get's calculated |
+| abundancePrefix | `` | |
+| razorUniqueCount | `Unique Stripped Peptides` |  |
+| razorUniquePrefix |  `<sample> Razor Spectral Count` | |
+| spectraCount | `Summarized Razor Spectral Count` | |
+|  |  |  |
+| FragPipe v16 (MSFragger v3.3, Philosopher v4.0.0) | |
+|  |  |  |
+| proteinId  | `Protein ID`  | |
+| geneName | `Gene Names` | |
+| intensityPrefix | `<sample> Intensity` | |
+| Imputed Int. prefix | | get's calculated |
+| abundancePrefix | | |
+| razorUniqueCount | `Combined Total Peptides` |  |
+| razorUniquePrefix |  `<sample> Razor Spectral Count` | |
+| spectraCount | `Combined Spectral Count` | |
+|  |  |  |
+| FragPipe v17 (MSFragger v3.4, Philosopher v4.1.0) | |
+|  |  |  |
+| proteinId  | `Protein ID`  | |
+| geneName | `Gene` | |
+| intensityPrefix | `<sample> MaxLFQ Intensity` | |
+| Imputed Int. prefix | | get's calculated |
+| abundancePrefix | | |
+| razorUniqueCount | `Combined Total Peptides` |  |
+| razorUniquePrefix |  `<sample> Razor Spectral Count` | |
+| spectraCount | `Combined Spectral Count` | |
+
 ### Design
 
 The design file has two columns: **samples** and **groups**. The sample names in the samples column need to match 
