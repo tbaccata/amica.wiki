@@ -76,7 +76,7 @@ For FragPipe/Philosopher LFQ output following columns are parsed:
 | geneName | `Gene Names` | |
 | intensityPrefix | `<sample> Razor Intensity` | |
 | Imputed Int. prefix | | get's calculated |
-| abundancePrefix | `` | |
+| abundancePrefix | | |
 | razorUniqueCount | `Unique Stripped Peptides` |  |
 | razorUniquePrefix |  `<sample> Razor Spectral Count` | |
 | spectraCount | `Summarized Razor Spectral Count` | |
