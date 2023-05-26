@@ -103,6 +103,38 @@ For FragPipe/Philosopher LFQ output following columns are parsed:
 | razorUniquePrefix |  `<sample> Razor Spectral Count` | |
 | spectraCount | `Combined Spectral Count` | |
 
+
+
+For FragPipe/Philosopher TMT `[abundance/ratio]_protein_[normalization].tsv` output following columns are parsed:
+| Variable name  | Column name/Prefix or Suffix | Comment |
+| ------------- | ------------- | ------------- |
+| proteinId  | `PG ProteinAccessions`  | |
+| geneName | `PG Genes` | |
+| intensityPrefix | `<sample>` | There is no prefix. |
+| spectraCount | `NumberPSM` | |
+
+### Spectronaut
+
+For Spectronaut's PG report following columns are parsed:
+
+| Variable name  | Column name/Prefix or Suffix | Comment |
+| ------------- | ------------- | ------------- |
+| proteinId  | `Protein ID`  | |
+| geneName | `Index` | |
+| intensityPrefix | `PG Quantity <sample>` | |
+| razorUniqueCount | `PG RunEvidenceCount` | non-mandatory |
+| razorUniquePrefix |  `PG NrOfPrecursorsIdentified <sample>` | non-mandatory |
+
+### DIA-NN
+
+For DIA-NN's PG matrix following columns are parsed:
+
+| Variable name  | Column name/Prefix or Suffix | Comment |
+| ------------- | ------------- | ------------- |
+| proteinId  | `Protein Group`  | |
+| geneName | `Genes` | |
+| intensityPrefix | `<sample>` | There is no prefix. |
+
 ### Design
 
 The design file has two columns: **samples** and **groups**. The sample names in the samples column need to match 
