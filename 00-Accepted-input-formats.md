@@ -108,8 +108,8 @@ For FragPipe/Philosopher LFQ output following columns are parsed:
 For FragPipe/Philosopher TMT `[abundance/ratio]_protein_[normalization].tsv` output following columns are parsed:
 | Variable name  | Column name/Prefix or Suffix | Comment |
 | ------------- | ------------- | ------------- |
-| proteinId  | `PG ProteinAccessions`  | |
-| geneName | `PG Genes` | |
+| proteinId  | `Protein ID`  | |
+| geneName | `Index` | |
 | intensityPrefix | `<sample>` | There is no prefix. |
 | spectraCount | `NumberPSM` | |
 
@@ -119,8 +119,8 @@ For Spectronaut's PG report following columns are parsed:
 
 | Variable name  | Column name/Prefix or Suffix | Comment |
 | ------------- | ------------- | ------------- |
-| proteinId  | `Protein ID`  | |
-| geneName | `Index` | |
+| proteinId  | `PG ProteinAccessions`  | |
+| geneName | `PG Genes` | |
 | intensityPrefix | `PG Quantity <sample>` | |
 | razorUniqueCount | `PG RunEvidenceCount` | non-mandatory |
 | razorUniquePrefix |  `PG NrOfPrecursorsIdentified <sample>` | non-mandatory |
