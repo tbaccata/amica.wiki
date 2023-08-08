@@ -108,7 +108,7 @@ For FragPipe/Philosopher LFQ output following columns are parsed:
 For FragPipe/Philosopher TMT `[abundance/ratio]_protein_[normalization].tsv` output following columns are parsed:
 | Variable name  | Column name/Prefix or Suffix | Comment |
 | ------------- | ------------- | ------------- |
-| proteinId  | `Protein ID`  | |
+| proteinId  | `ProteinID`  | |
 | geneName | `Index` | |
 | intensityPrefix | `<sample>` | There is no prefix. |
 | spectraCount | `NumberPSM` | |
